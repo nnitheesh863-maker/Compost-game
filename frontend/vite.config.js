@@ -1,10 +1,32 @@
 import { defineConfig } from 'vite';
+import { cpSync, existsSync } from 'fs';
 import { resolve } from 'path';
+
+function copyPublicAndCleanImportMap() {
+  return {
+    name: 'compost-static-public',
+    transformIndexHtml(html, ctx) {
+      if (ctx.bundle) {
+        return html.replace(/<script type="importmap">[\s\S]*?<\/script>\s*/i, '');
+      }
+      return html;
+    },
+    closeBundle() {
+      const srcPublic = resolve(__dirname, 'public');
+      const destPublic = resolve(__dirname, 'dist/public');
+      if (existsSync(srcPublic)) {
+        cpSync(srcPublic, destPublic, { recursive: true });
+      }
+    }
+  };
+}
 
 export default defineConfig({
   root: __dirname,
-  publicDir: resolve(__dirname, 'public'),
+  base: './',
+  publicDir: false,
   envDir: __dirname,
+  plugins: [copyPublicAndCleanImportMap()],
   build: {
     outDir: resolve(__dirname, 'dist'),
     emptyOutDir: true,

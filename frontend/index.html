@@ -4,14 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Compost Master — Turn Waste Into Wonders!</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/src/styles/main.css" />
-  <link rel="stylesheet" href="/src/styles/menu.css" />
-  <link rel="stylesheet" href="/src/styles/game.css" />
-  <link rel="stylesheet" href="/src/styles/responsive.css" />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+  <link rel="stylesheet" href="./src/styles/menu.css" />
+  <link rel="stylesheet" href="./src/styles/game.css" />
+  <link rel="stylesheet" href="./src/styles/responsive.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "gsap": "./node_modules/gsap/index.js",
+        "socket.io-client": "./node_modules/socket.io-client/dist/socket.io.esm.min.js"
+      }
+    }
+  </script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -84,13 +92,13 @@
           <div class="menu-badge-row">
             <span class="season-pill">G0494 • Ecological Adventure</span>
             <span id="menu-trophy-badge" class="trophy-pill is-hidden">
-              <img src="/assets/icons/guardian-trophy.svg" alt="" width="20" height="20" />
+              <img src="./public/assets/icons/guardian-trophy.svg" alt="" width="20" height="20" />
               Compost Guardian
             </span>
           </div>
 
           <div class="brand-lockup">
-            <img src="/assets/characters/coco-guardian.svg" alt="Coco the Compost Guardian" class="brand-coco" />
+            <img src="./public/assets/characters/coco-guardian.svg" alt="Coco the Compost Guardian" class="brand-coco" />
             <div>
               <h1 class="game-logo">Compost Master</h1>
               <p class="game-tagline">Turn Waste Into Wonders!</p>
@@ -238,7 +246,7 @@
         <p id="victory-subtitle" class="panel-subtitle">Level Complete!</p>
 
         <div id="victory-trophy-card" class="trophy-showcase is-hidden">
-          <img src="/assets/icons/guardian-trophy.svg" alt="Compost Guardian Trophy" width="76" height="76" />
+          <img src="./public/assets/icons/guardian-trophy.svg" alt="Compost Guardian Trophy" width="76" height="76" />
           <div>
             <strong>Compost Guardian Trophy Unlocked!</strong>
             <span>You mastered every stage of living compost.</span>
@@ -295,6 +303,6 @@
     </section>
   </div>
 
-  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>

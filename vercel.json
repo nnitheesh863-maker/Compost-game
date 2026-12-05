@@ -28,6 +28,10 @@
       "dest": "/backend/api/[...path].js"
     },
     {
+      "src": "/public/(.*)",
+      "dest": "/frontend/public/$1"
+    },
+    {
       "src": "/assets/(.*)",
       "dest": "/frontend/assets/$1"
     },

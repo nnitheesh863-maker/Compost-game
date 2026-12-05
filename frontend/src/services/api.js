@@ -1,7 +1,7 @@
 import { STORAGE_KEYS } from '../game/config/gameConfig.js';
 import { LEVELS } from '../game/config/levelConfig.js';
 
-const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+const API_BASE = ((typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL) || '').replace(/\/$/, '');
 
 function generatePlayerId() {
   if (typeof crypto !== 'undefined' && crypto.randomUUID) {

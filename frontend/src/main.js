@@ -250,7 +250,6 @@ async function bootstrap() {
       syncStatusEl.textContent = connected ? 'Live Sync' : 'Offline Ready';
     }
   });
-  socketService.connect(profile);
 
   const [health, remoteLevels] = await Promise.all([
     apiService.checkHealth(),
@@ -259,8 +258,11 @@ async function bootstrap() {
   if (Array.isArray(remoteLevels) && remoteLevels.length === 5) {
     levelsCatalog = remoteLevels;
   }
-  if (health?.ok && syncStatusEl && !socketService.connected) {
-    syncStatusEl.textContent = health.dbConnected ? 'Cloud Ready' : 'API Ready';
+  if (health?.ok) {
+    socketService.connect(profile);
+    if (syncStatusEl && !socketService.connected) {
+      syncStatusEl.textContent = health.dbConnected ? 'Cloud Ready' : 'API Ready';
+    }
   }
   refreshLeaderboard();
 }

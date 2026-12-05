@@ -10,8 +10,9 @@ class SocketService {
   connect(playerProfile) {
     if (this.socket) return;
 
-    const url = import.meta.env.VITE_SOCKET_URL || window.location.origin;
-    const rawTransports = import.meta.env.VITE_SOCKET_TRANSPORTS || 'websocket,polling';
+    const env = typeof import.meta !== 'undefined' ? import.meta.env : undefined;
+    const url = env?.VITE_SOCKET_URL || window.location.origin;
+    const rawTransports = env?.VITE_SOCKET_TRANSPORTS || 'websocket,polling';
     const transports = rawTransports
       .split(',')
       .map((s) => s.trim())
