@@ -1,0 +1,215 @@
+:root {
+  --forest-green: #174C36;
+  --deep-canopy: #0E3123;
+  --leaf-green: #78B957;
+  --harvest-gold: #F2C66D;
+  --rich-soil: #8C5738;
+  --warm-cream: #F1E6CC;
+  --soft-cream: #FFF9EB;
+  --organic-orange: #E58B52;
+  --warning-red: #D45B47;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--deep-canopy);
+  color: var(--warm-cream);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+#game-canvas:active {
+  cursor: grabbing;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.screen-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  background: rgba(14, 49, 35, 0.42);
+  backdrop-filter: blur(4px);
+  overflow-y: auto;
+}
+
+.panel-wood {
+  background: linear-gradient(165deg, rgba(23, 76, 54, 0.96), rgba(14, 49, 35, 0.97));
+  border: 3px solid var(--harvest-gold);
+  border-radius: 24px;
+  box-shadow: 0 22px 48px rgba(14, 49, 35, 0.48), inset 0 1px 0 rgba(255, 249, 235, 0.16);
+  color: var(--warm-cream);
+}
+
+.panel-cream {
+  background: linear-gradient(170deg, var(--soft-cream), var(--warm-cream));
+  border: 3px solid var(--rich-soil);
+  border-radius: 24px;
+  box-shadow: 0 20px 44px rgba(14, 49, 35, 0.38);
+  color: var(--forest-green);
+}
+
+.panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.panel-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  color: var(--harvest-gold);
+  line-height: 1.15;
+}
+
+.panel-title-dark {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  color: var(--forest-green);
+  line-height: 1.15;
+}
+
+.panel-subtitle {
+  margin: 6px 0 0;
+  font-size: 0.98rem;
+  color: var(--warm-cream);
+  opacity: 0.9;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 150ms var(--ease-out), background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--harvest-gold);
+  outline-offset: 2px;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.btn-lg {
+  min-height: 52px;
+  padding: 13px 28px;
+  font-size: 1.08rem;
+}
+
+.btn-primary {
+  background-color: var(--leaf-green);
+  border-color: var(--warm-cream);
+  color: var(--deep-canopy);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background-color: #8AD066;
+  }
+}
+
+.btn-secondary {
+  background-color: var(--harvest-gold);
+  border-color: var(--rich-soil);
+  color: var(--deep-canopy);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary:hover {
+    background-color: #F7D488;
+  }
+}
+
+.btn-ghost {
+  background-color: rgba(241, 230, 204, 0.12);
+  border-color: rgba(241, 230, 204, 0.38);
+  color: var(--warm-cream);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-ghost:hover {
+    background-color: rgba(241, 230, 204, 0.22);
+  }
+}
+
+.btn-danger-outline {
+  background-color: transparent;
+  border-color: var(--warning-red);
+  color: var(--warning-red);
+}
+
+.btn-icon {
+  min-width: 44px;
+  padding: 8px 12px;
+  background-color: var(--harvest-gold);
+  border-color: var(--forest-green);
+  color: var(--deep-canopy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+  .btn:hover,
+  .btn:active {
+    transform: none;
+  }
+}

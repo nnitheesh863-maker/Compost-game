@@ -1,0 +1,45 @@
+@media (max-width: 960px) {
+  .menu-layout {
+    grid-template-columns: 1fr;
+    max-height: 100%;
+    overflow-y: auto;
+  }
+
+  .hud-top-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .hud-metrics-card {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 640px) {
+  .menu-hero-card,
+  .menu-side-card,
+  .modal-wide,
+  .modal-medium,
+  .modal-small {
+    padding: 18px;
+  }
+
+  .brand-lockup {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .menu-sub-actions,
+  .guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .result-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hud-cluster {
+    padding: 8px 12px;
+    gap: 10px;
+  }
+}

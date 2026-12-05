@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "art_direction_brief": "docs/art-direction-brief.md",
+  "palette": {
+    "forestGreen": "#174C36",
+    "leafGreen": "#78B957",
+    "harvestGold": "#F2C66D",
+    "richSoil": "#8C5738",
+    "warmCream": "#F1E6CC",
+    "organicOrange": "#E58B52"
+  },
+  "assets": [
+    {
+      "id": "coco-character-rig",
+      "role": "playable protagonist (10 animation states)",
+      "path": "frontend/public/assets/characters/coco-guardian.svg",
+      "status": "authored",
+      "technical": { "dimensions": "256x256", "alpha": true, "anchor": "bottom-center", "frames": 10, "filtering": "smooth" },
+      "source": { "kind": "custom-vector-and-canvas-rig", "license": "MIT-project-original" },
+      "verification": { "technical_checks_passed": true }
+    },
+    {
+      "id": "compost-bin-green",
+      "role": "Green Materials (Nitrogen) compost bin",
+      "path": "frontend/public/assets/compost-bins/bin-green.svg",
+      "status": "authored",
+      "technical": { "dimensions": "180x200", "alpha": true, "anchor": "bottom-center", "frames": 1, "filtering": "smooth" },
+      "source": { "kind": "custom-vector", "license": "MIT-project-original" },
+      "verification": { "technical_checks_passed": true }
+    },
+    {
+      "id": "compost-bin-brown",
+      "role": "Brown Materials (Carbon) compost bin",
+      "path": "frontend/public/assets/compost-bins/bin-brown.svg",
+      "status": "authored",
+      "technical": { "dimensions": "180x200", "alpha": true, "anchor": "bottom-center", "frames": 1, "filtering": "smooth" },
+      "source": { "kind": "custom-vector", "license": "MIT-project-original" },
+      "verification": { "technical_checks_passed": true }
+    },
+    {
+      "id": "compost-bin-finished",
+      "role": "Finished Compost (Nutrient Soil) bin",
+      "path": "frontend/public/assets/compost-bins/bin-finished.svg",
+      "status": "authored",
+      "technical": { "dimensions": "180x200", "alpha": true, "anchor": "bottom-center", "frames": 1, "filtering": "smooth" },
+      "source": { "kind": "custom-vector", "license": "MIT-project-original" },
+      "verification": { "technical_checks_passed": true }
+    },
+    {
+      "id": "garden-background-layers",
+      "role": "Layered 2.5D parallax background",
+      "path": "frontend/public/assets/backgrounds/garden-sky-hills.svg",
+      "status": "authored",
+      "technical": { "dimensions": "1280x720", "alpha": true, "anchor": "top-left", "frames": 1, "filtering": "smooth" },
+      "source": { "kind": "custom-vector-and-canvas-layers", "license": "MIT-project-original" },
+      "verification": { "technical_checks_passed": true }
+    },
+    {
+      "id": "guardian-trophy",
+      "role": "Level 5 Compost Guardian trophy",
+      "path": "frontend/public/assets/icons/guardian-trophy.svg",
+      "status": "authored",
+      "technical": { "dimensions": "160x160", "alpha": true, "anchor": "center", "frames": 1, "filtering": "smooth" },
+      "source": { "kind": "custom-vector", "license": "MIT-project-original" },
+      "verification": { "technical_checks_passed": true }
+    }
+  ]
+}

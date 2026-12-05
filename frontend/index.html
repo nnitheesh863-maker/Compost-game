@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Compost Master — Turn Waste Into Wonders!</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+  <link rel="stylesheet" href="/src/styles/menu.css" />
+  <link rel="stylesheet" href="/src/styles/game.css" />
+  <link rel="stylesheet" href="/src/styles/responsive.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Full-viewport 2.5D HTML5 Canvas Stage -->
+    <canvas id="game-canvas" aria-label="Compost Master Game Canvas"></canvas>
+
+    <!-- In-Game HUD -->
+    <header id="game-hud" class="hud is-hidden" aria-label="Game Heads-Up Display">
+      <div class="hud-top-row">
+        <div class="hud-cluster hud-level-card">
+          <div class="hud-level-meta">
+            <span id="hud-level" class="hud-level-title">Lv 1: Garden Awakening</span>
+            <span id="hud-objective" class="hud-objective">Sort organic materials to reach 600 points</span>
+          </div>
+        </div>
+
+        <div class="hud-cluster hud-score-card">
+          <div class="hud-stat">
+            <span class="hud-stat-label">Score</span>
+            <strong id="hud-score" class="hud-stat-value">0 / 600</strong>
+          </div>
+          <div class="hud-progress-track" aria-hidden="true">
+            <div id="hud-progress-fill" class="hud-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="hud-cluster hud-metrics-card">
+          <div class="hud-stat">
+            <span class="hud-stat-label">Time</span>
+            <strong id="hud-timer" class="hud-stat-value">Relaxed</strong>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-stat-label">Combo</span>
+            <strong id="hud-combo" class="hud-stat-value">1.0×</strong>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-stat-label">Mistakes</span>
+            <strong id="hud-mistakes" class="hud-stat-value">0 / 8</strong>
+          </div>
+          <button id="btn-hud-pause" type="button" class="btn btn-icon" aria-label="Pause Game" title="Pause (Esc)">
+            ❚❚
+          </button>
+        </div>
+      </div>
+
+      <!-- Level 3-5 Living Compost Stage Indicators -->
+      <div id="hud-stages" class="hud-stages is-hidden">
+        <div class="stage-pill">
+          <span class="stage-dot dot-green"></span>
+          <span>Moisture: <strong id="hud-moisture">52%</strong></span>
+        </div>
+        <div class="stage-pill">
+          <span class="stage-dot dot-orange"></span>
+          <span>Heat: <strong id="hud-temp">54°C</strong></span>
+        </div>
+        <span id="hud-balance-hint" class="stage-hint is-balanced">Living Compost balanced (+25% bonus)</span>
+      </div>
+
+      <!-- Educational Feedback Banner -->
+      <div id="hud-feedback-banner" class="feedback-banner is-hidden" role="status" aria-live="polite">
+        <strong id="hud-feedback-title" class="feedback-title"></strong>
+        <p id="hud-feedback-text" class="feedback-text"></p>
+      </div>
+    </header>
+
+    <!-- Main Menu Overlay -->
+    <main id="screen-main-menu" class="screen-overlay">
+      <div class="menu-layout">
+        <section class="menu-hero-card panel-wood">
+          <div class="menu-badge-row">
+            <span class="season-pill">G0494 • Ecological Adventure</span>
+            <span id="menu-trophy-badge" class="trophy-pill is-hidden">
+              <img src="/assets/icons/guardian-trophy.svg" alt="" width="20" height="20" />
+              Compost Guardian
+            </span>
+          </div>
+
+          <div class="brand-lockup">
+            <img src="/assets/characters/coco-guardian.svg" alt="Coco the Compost Guardian" class="brand-coco" />
+            <div>
+              <h1 class="game-logo">Compost Master</h1>
+              <p class="game-tagline">Turn Waste Into Wonders!</p>
+            </div>
+          </div>
+
+          <p class="hero-copy">
+            Join Coco across five living garden workshops. Sort nitrogen-rich Greens, carbon-rich Browns, and cured Finished Compost to nurture thriving soil.
+          </p>
+
+          <div class="menu-stats-bar">
+            <div class="stat-chip">
+              <span>Best Score</span>
+              <strong id="menu-best-score">0</strong>
+            </div>
+            <div class="stat-chip">
+              <span>Sync Status</span>
+              <strong id="sync-status-label">Offline Ready</strong>
+            </div>
+          </div>
+
+          <div class="menu-actions">
+            <button id="btn-play" type="button" class="btn btn-primary btn-lg">Play Adventure</button>
+            <button id="btn-levels" type="button" class="btn btn-secondary">Select Level</button>
+            <div class="menu-sub-actions">
+              <button id="btn-how-to-play" type="button" class="btn btn-ghost">How to Play</button>
+              <button id="btn-settings" type="button" class="btn btn-ghost">Settings</button>
+              <button id="menu-sound-btn" type="button" class="btn btn-ghost" aria-pressed="true">Sound: On</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="menu-side-card panel-cream">
+          <h2 class="side-heading">Garden Guardians</h2>
+          <p class="side-sub">Top validated scores across the five levels</p>
+          <ul id="menu-leaderboard-list" class="leaderboard-list">
+            <li class="lb-empty">Play a level to post your score!</li>
+          </ul>
+          <div class="category-legend">
+            <div class="legend-chip legend-green">
+              <strong>Greens</strong>
+              <span>Nitrogen &amp; moisture</span>
+            </div>
+            <div class="legend-chip legend-brown">
+              <strong>Browns</strong>
+              <span>Carbon &amp; airflow</span>
+            </div>
+            <div class="legend-chip legend-finished">
+              <strong>Finished</strong>
+              <span>Fertile humus soil</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Level Selection Screen -->
+    <section id="screen-level-select" class="screen-overlay is-hidden" aria-label="Level Selection">
+      <div class="panel-wood modal-wide">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Choose Your Garden Stage</h2>
+            <p class="panel-subtitle">Master all five levels to earn the Compost Guardian Trophy</p>
+          </div>
+          <button id="btn-levels-back" type="button" class="btn btn-ghost">Back</button>
+        </div>
+        <div id="levels-grid" class="levels-grid"></div>
+      </div>
+    </section>
+
+    <!-- How to Play Modal -->
+    <section id="screen-how-to-play" class="screen-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="howto-title">
+      <div class="panel-cream modal-medium">
+        <div class="panel-header">
+          <h2 id="howto-title" class="panel-title-dark">Composting Field Guide</h2>
+          <button id="btn-howto-close" type="button" class="btn btn-secondary">Close</button>
+        </div>
+        <div class="guide-grid">
+          <article class="guide-card guide-green">
+            <h3>Green Materials (Nitrogen)</h3>
+            <p>Fruit peels, veggie scraps, grass clippings, coffee grounds, crushed eggshells, and fresh cuttings feed hungry compost microbes.</p>
+          </article>
+          <article class="guide-card guide-brown">
+            <h3>Brown Materials (Carbon)</h3>
+            <p>Dry leaves, twigs, straw, pine husks, and shredded cardboard supply energy, structure, and airflow so the pile never gets soggy.</p>
+          </article>
+          <article class="guide-card guide-soil">
+            <h3>Finished Compost (Humus)</h3>
+            <p>Dark, crumbly, earthy-smelling soil has completed decomposition and is ready to nourish seedlings and flower beds.</p>
+          </article>
+          <article class="guide-card guide-tips">
+            <h3>Pro Guardian Tips</h3>
+            <p>Drag items with mouse or touch. Build streaks for combo multipliers! In Levels 3–5, balance Greens and Browns to keep Moisture (40–65%) and Heat (45–65°C) in harmony, and route around thorny vine gates.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings Modal -->
+    <section id="screen-settings" class="screen-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="panel-cream modal-small">
+        <div class="panel-header">
+          <h2 id="settings-title" class="panel-title-dark">Garden Settings</h2>
+          <button id="btn-settings-close" type="button" class="btn btn-secondary">Done</button>
+        </div>
+        <form id="settings-form" class="settings-form">
+          <label class="field-group">
+            <span>Guardian Name</span>
+            <input id="input-player-name" type="text" maxlength="24" placeholder="Compost Guardian" />
+          </label>
+          <label class="field-group">
+            <span>Master Volume (<output id="output-volume">70%</output>)</span>
+            <input id="input-volume" type="range" min="0" max="100" value="70" />
+          </label>
+          <label class="field-toggle">
+            <input id="input-mute" type="checkbox" />
+            <span>Mute Audio &amp; Nature Ambience</span>
+          </label>
+          <div class="settings-footer">
+            <button id="btn-reset-progress" type="button" class="btn btn-danger-outline">Reset Local Progress</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Pause Menu -->
+    <section id="screen-pause" class="screen-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="panel-wood modal-small centered-modal">
+        <h2 id="pause-title" class="panel-title">Garden Paused</h2>
+        <p class="panel-subtitle">Take a breath among the wildflowers.</p>
+        <div class="modal-stack">
+          <button id="btn-resume" type="button" class="btn btn-primary">Resume</button>
+          <button id="btn-pause-restart" type="button" class="btn btn-secondary">Restart Level</button>
+          <button id="btn-pause-settings" type="button" class="btn btn-ghost">Settings</button>
+          <button id="btn-pause-menu" type="button" class="btn btn-ghost">Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Victory Screen -->
+    <section id="screen-victory" class="screen-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+      <div class="panel-wood modal-medium centered-modal">
+        <div id="victory-stars" class="victory-stars"></div>
+        <h2 id="victory-title" class="panel-title">Wonders Grown!</h2>
+        <p id="victory-subtitle" class="panel-subtitle">Level Complete!</p>
+
+        <div id="victory-trophy-card" class="trophy-showcase is-hidden">
+          <img src="/assets/icons/guardian-trophy.svg" alt="Compost Guardian Trophy" width="76" height="76" />
+          <div>
+            <strong>Compost Guardian Trophy Unlocked!</strong>
+            <span>You mastered every stage of living compost.</span>
+          </div>
+        </div>
+
+        <div class="result-grid">
+          <div class="result-cell">
+            <span>Total Score</span>
+            <strong id="victory-score">0</strong>
+          </div>
+          <div class="result-cell">
+            <span>Accuracy</span>
+            <strong id="victory-accuracy">100%</strong>
+          </div>
+          <div class="result-cell">
+            <span>Time Bonus</span>
+            <strong id="victory-time-bonus">+0</strong>
+          </div>
+          <div class="result-cell">
+            <span>Materials Sorted</span>
+            <strong id="victory-sorted">0</strong>
+          </div>
+        </div>
+
+        <div class="modal-row">
+          <button id="btn-next-level" type="button" class="btn btn-primary">Next Level</button>
+          <button id="btn-victory-replay" type="button" class="btn btn-secondary">Replay</button>
+          <button id="btn-victory-menu" type="button" class="btn btn-ghost">Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Over Screen -->
+    <section id="screen-gameover" class="screen-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="panel-wood modal-small centered-modal">
+        <h2 id="gameover-title" class="panel-title">Compost Pile Needs Care</h2>
+        <p id="gameover-reason" class="panel-subtitle">Time ran out before reaching the target score.</p>
+        <div class="result-grid result-grid-two">
+          <div class="result-cell">
+            <span>Final Score</span>
+            <strong id="gameover-score">0 / 0</strong>
+          </div>
+          <div class="result-cell">
+            <span>Accuracy</span>
+            <strong id="gameover-accuracy">0%</strong>
+          </div>
+        </div>
+        <div class="modal-stack">
+          <button id="btn-gameover-retry" type="button" class="btn btn-primary">Retry Level</button>
+          <button id="btn-gameover-menu" type="button" class="btn btn-ghost">Main Menu</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <ellipse cx="128" cy="236" rx="54" ry="12" fill="#174C36" fill-opacity="0.24"/>
+  <!-- Acorn Cloak Back -->
+  <path d="M74 152C70 185 84 218 128 218C172 218 186 185 182 152L168 122H88L74 152Z" fill="#78B957" stroke="#174C36" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Boots -->
+  <ellipse cx="105" cy="224" rx="16" ry="10" fill="#8C5738" stroke="#174C36" stroke-width="3.5"/>
+  <ellipse cx="151" cy="224" rx="16" ry="10" fill="#8C5738" stroke="#174C36" stroke-width="3.5"/>
+  <!-- Tunic & Satchel -->
+  <path d="M90 132C86 164 92 204 128 204C164 204 170 164 166 132Z" fill="#174C36" stroke="#174C36" stroke-width="4"/>
+  <path d="M98 148L158 182" stroke="#8C5738" stroke-width="7" stroke-linecap="round"/>
+  <rect x="142" y="168" width="26" height="24" rx="7" fill="#F2C66D" stroke="#174C36" stroke-width="3.5"/>
+  <!-- Collar Leaves -->
+  <path d="M88 134C102 146 116 142 128 132C140 142 154 146 168 134C154 122 140 120 128 124C116 120 102 122 88 134Z" fill="#78B957" stroke="#174C36" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Head -->
+  <circle cx="128" cy="94" r="38" fill="#F1E6CC" stroke="#174C36" stroke-width="4"/>
+  <!-- Rosy Cheeks & Eyes -->
+  <ellipse cx="106" cy="103" rx="6" ry="3.5" fill="#E58B52" fill-opacity="0.65"/>
+  <ellipse cx="150" cy="103" rx="6" ry="3.5" fill="#E58B52" fill-opacity="0.65"/>
+  <ellipse cx="114" cy="94" rx="4.5" ry="6" fill="#174C36"/>
+  <ellipse cx="142" cy="94" rx="4.5" ry="6" fill="#174C36"/>
+  <circle cx="115.5" cy="92" r="1.8" fill="#F1E6CC"/>
+  <circle cx="143.5" cy="92" r="1.8" fill="#F1E6CC"/>
+  <path d="M120 105C124 110 132 110 136 105" stroke="#174C36" stroke-width="3" stroke-linecap="round"/>
+  <!-- Acorn Cap Hat -->
+  <path d="M84 82C86 52 105 38 128 38C151 38 170 52 172 82C152 74 104 74 84 82Z" fill="#8C5738" stroke="#174C36" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M82 82C105 74 151 74 174 82" stroke="#F2C66D" stroke-width="4" stroke-linecap="round"/>
+  <!-- Sprout on Hat -->
+  <path d="M128 38C128 24 134 16 144 12" stroke="#174C36" stroke-width="4" stroke-linecap="round"/>
+  <path d="M132 24C144 14 158 18 156 30C146 34 136 32 132 24Z" fill="#78B957" stroke="#174C36" stroke-width="3.5"/>
+  <path d="M126 28C114 18 102 22 104 34C112 38 122 36 126 28Z" fill="#78B957" stroke="#174C36" stroke-width="3.5"/>
+</svg>
