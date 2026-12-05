@@ -3,10 +3,18 @@ import { gameService } from '../services/gameService.js';
 
 export function buildAllowedOrigins() {
   const raw = process.env.ALLOWED_ORIGINS || 'http://localhost:5173,http://localhost:3001';
-  return raw
+  const list = raw
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean);
+
+  if (process.env.VERCEL_URL) {
+    list.push(`https://${process.env.VERCEL_URL}`);
+  }
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    list.push(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`);
+  }
+  return Array.from(new Set(list));
 }
 
 export function attachGameSocket(httpServer) {

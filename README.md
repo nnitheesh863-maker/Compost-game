@@ -141,7 +141,11 @@ cd frontend && npm run build
 - `level:complete` — Persists completion payload with server-side validation
 - `achievement:unlocked` — Acknowledges unlocked Compost Guardian badges
 
-## Vercel Deployment
+## Vercel Deployment (Multi-Service)
+
+This repository uses [Vercel Services](https://vercel.com/docs/services) configured in `vercel.json`:
+- **`backend`** (`root: "backend"`, `framework: "express"`, `entrypoint: "app.js"`) handles `/api/(.*)` and `/socket.io/(.*)`.
+- **`frontend`** (`root: "frontend"`, `framework: "vite"`, `outputDirectory: "dist"`) handles `/(.*)`.
 
 1. Push the repository to GitHub and import into **Vercel**.
 2. Configure Environment Variables in Vercel Project Settings:
@@ -149,15 +153,13 @@ cd frontend && npm run build
    - `MONGODB_DB_NAME=compost_master`
    - `ALLOWED_ORIGINS=https://your-app.vercel.app`
    - `VITE_SOCKET_TRANSPORTS=websocket`
-3. Deploy using `vercel.json`:
-   - Build Command: `npm run build`
-   - Output Directory: `frontend/dist`
-   - API & Socket rewrites routed to `/api/[...path].js`
+3. Test locally with `vercel dev` or deploy via Vercel Git integration / `vercel deploy`.
 
 ## Troubleshooting
 
 - **Audio doesn't play immediately:** Browsers block Web Audio until a user click/tap. Click **Play Adventure** or any menu button to unlock nature ambience and SFX.
 - **Offline / No MongoDB URI:** The game remains 100% playable using browser `localStorage` and automatically syncs when the API is reachable.
 - **Socket.IO on Serverless:** Client reconnects automatically with exponential backoff; durable progress is always persisted via REST + MongoDB rather than in-memory socket state.
-#   C o m p o s t - g a m e  
+#   C o m p o s t - g a m e 
+ 
  

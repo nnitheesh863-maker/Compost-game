@@ -13,7 +13,7 @@ import levelRoutes from './routes/levelRoutes.js';
 import scoreRoutes from './routes/scoreRoutes.js';
 import playerRoutes from './routes/playerRoutes.js';
 import { errorHandler, NotFoundError } from './middleware/errorHandler.js';
-import { buildAllowedOrigins } from './sockets/gameSocket.js';
+import { attachGameSocket, buildAllowedOrigins } from './sockets/gameSocket.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -64,6 +64,17 @@ app.get('/api/health', async (_req, res) => {
 app.use('/api', levelRoutes);
 app.use('/api', scoreRoutes);
 app.use('/api', playerRoutes);
+
+// Ensure Socket.IO attaches when invoked via Vercel Express service entrypoint
+app.all('/socket.io/*', (req, res, next) => {
+  if (req.socket?.server) {
+    const io = attachGameSocket(req.socket.server);
+    if (io?.engine?.handleRequest) {
+      return io.engine.handleRequest(req, res);
+    }
+  }
+  return next();
+});
 
 // Serve built frontend when running standalone Express server in production
 const distDir = resolve(__dirname, '../frontend/dist');
